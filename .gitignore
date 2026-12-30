@@ -1,0 +1,15 @@
+# Rust build output
+/target/
+**/target/
+
+# Windows debug symbols and build artifacts
+*.pdb
+*.ilk
+*.exp
+*.lib
+
+# Editors / OS
+.vs/
+.idea/
+.DS_Store
+Thumbs.db

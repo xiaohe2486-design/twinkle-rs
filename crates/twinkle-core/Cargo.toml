@@ -1,0 +1,11 @@
+[package]
+name = "twinkle-core"
+version = "0.1.0"
+edition = "2021"
+description = "Display discovery and DDC/CI control primitives for twinkle-rs."
+license = "MIT"
+
+[dependencies]
+thiserror = "1.0"
+# Version and Win32_* features are locked in the workspace root Cargo.toml.
+windows = { workspace = true }
