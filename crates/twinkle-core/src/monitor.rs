@@ -281,10 +281,9 @@ fn destroy_non_null_handles(raw: &[PHYSICAL_MONITOR]) {
     let mut handles = Vec::with_capacity(raw.len());
     for monitor in raw {
         let handle = monitor.hPhysicalMonitor;
-        // In windows 0.58, Win32 handle types such as HANDLE/HDC/HMONITOR are
-        // raw pointers (`*mut c_void`), so null is the invalid sentinel for
-        // physical-monitor handles.
-        if !handle.is_null() {
+        // In windows 0.58, `HANDLE` is a newtype whose field `.0` is the raw
+        // pointer, so null is checked through the field.
+        if !handle.0.is_null() {
             handles.push(*monitor);
         }
     }
